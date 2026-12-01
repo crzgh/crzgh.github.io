@@ -24,6 +24,9 @@
   body {
     font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
     background: var(--bg); color: var(--ink); line-height: 1.7; -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
   }
   a { color: var(--red); text-decoration: none; }
   a:hover { color: var(--red-deep); }
@@ -76,8 +79,11 @@
     .nav-links a { display: block; padding: 10px 0; }
     .nav-links .lang-switch { display: inline-block; margin-top: 8px; padding: 5px 14px; }
   }
+  main {
+    flex: 1;
+  }
   footer {
-    margin-top: 60px;
+    margin-top: auto;
     padding: 24px 0;
     background: #fafafa;
     border-top: 1px solid var(--line);
@@ -117,6 +123,7 @@
     </div>
   </header>
 
+  <main>
   <div class="container" style="text-align: center; padding-top: 80px;">
     <h1>你好，这是我的第一个网站</h1>
     <h2>正在建设中……</h2>
@@ -127,6 +134,7 @@
     <br>
     <a href="https://ccsrc.dpdns.org" target="_blank" rel="noopener noreferrer">访问CCSRC官网</a>
   </div>
+  </main>
 
   <footer>
     <div class="footer">
@@ -136,7 +144,7 @@
         <a class="ml-2" href="#"><img alt="其他图标" src="#" style="border-width:0; height:31px; width:auto" /></a>
       </p>
       <p>
-        &copy; crzgh 2024-present,
+        &copy; crzgh 2026-present,
         <a href="mailto:your-email@example.com">your-email@example.com</a>
       </p>
     </div>

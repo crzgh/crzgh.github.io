@@ -249,20 +249,20 @@
       }
     });
     langLinks.forEach((link) => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const lang = link.getAttribute('data-lang');
-        let base = window.location.pathname;
-        prefixes.forEach((p) => { base = base.replace(new RegExp('^/' + p + '/'), '/'); });
-        let newPath;
-        if (lang === 'zh-CN') {
-          newPath = (base === '/index.html' || base === '/') ? '/' : base;
-        } else {
-          newPath = '/' + lang + base;
-        }
-        window.location.href = newPath;
-      });
-    });
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const lang = link.getAttribute('data-lang');
+            let base = window.location.pathname;
+            prefixes.forEach((p) => { base = base.replace(new RegExp('^/' + p + '/'), '/'); });
+            let newPath;
+            if (lang === 'zh-CN') {
+              newPath = (base === '/index.html' || base === '/') ? '/' : base;
+            } else {
+              newPath = base === '/' ? '/' + lang + '/index.html' : '/' + lang + base;
+            }
+            window.location.href = newPath;
+          });
+        });
   </script>
 </body>
 </html>

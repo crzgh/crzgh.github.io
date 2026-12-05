@@ -66,6 +66,10 @@
     display: none; border: 1px solid var(--line); background: #fff;
     color: var(--ink); border-radius: 6px; padding: 7px 12px; font: inherit; cursor: pointer;
   }
+.lang-menu-wrapper {
+  position: relative;
+  list-style: none;
+}
 .lang-switch {
   font-size: 13px; 
   color: var(--red); 
@@ -75,23 +79,71 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 4px;
 }
-  .lang-switch:hover { background: var(--red-soft); }
-  @media (max-width: 860px) {
-    .menu-toggle { display: inline-flex; align-items: center; }
-    .nav-links {
-      display: none; position: absolute;
-      top: 52px; left: 0; right: 0;
-      padding: 12px 24px 20px; background: #fff;
-      border-bottom: 1px solid var(--line);
-      box-shadow: 0 12px 24px rgba(80,20,20,.08);
-    }
-    .nav-links.open { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
-    .nav-links li { border-top: 1px solid var(--line); }
-    .nav-links li:first-child { border-top: 0; }
-    .nav-links a { display: block; padding: 10px 0; }
-    .nav-links .lang-switch { display: inline-block; margin-top: 8px; padding: 5px 14px; }
+.lang-switch.active {
+  background: var(--red-soft);
+  border-color: var(--red);
+}
+.lang-switch:hover {
+  background: var(--red-soft);
+}
+.lang-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 8px 0;
+  min-width: 120px;
+  z-index: 100;
+}
+.lang-dropdown.open {
+  display: block;
+}
+.lang-dropdown a {
+  display: block;
+  padding: 8px 16px;
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 14px;
+  text-align: left;
+}
+.lang-dropdown a:hover, .lang-dropdown a.active {
+  background: var(--red-soft);
+  color: var(--red);
+}
+@media (max-width: 860px) {
+  .menu-toggle { display: inline-flex; align-items: center; }
+  .nav-links {
+    display: none; position: absolute;
+    top: 52px; left: 0; right: 0;
+    padding: 12px 24px 20px; background: #fff;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 24px rgba(80,20,20,.08);
   }
+  .nav-links.open { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .nav-links li { border-top: 1px solid var(--line); }
+  .nav-links li:first-child { border-top: 0; }
+  .nav-links a { display: block; padding: 10px 0; }
+  .nav-links .lang-switch { display: inline-flex; margin-top: 8px; padding: 7px; }
+  .lang-dropdown {
+    position: static;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+    margin-top: 8px;
+  }
+  .lang-dropdown a {
+    padding: 10px 16px;
+    border-top: 1px solid var(--line);
+  }
+}
   main {
     flex: 1;
   }
@@ -128,16 +180,25 @@
       </a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-controls="siteMenu" aria-expanded="false">菜单</button>
       <ul class="nav-links" id="siteMenu">
-        <li><a href="/index.html">首页</a></li>
-        <li><a href="https://space.bilibili.com/3546666699328210/">我的Bilibili</a></li>
-        <li><a class="lang-switch" href="/en/" aria-label="Switch to English">
-          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-        </a></li>
-      </ul>
+              <li><a href="/index.html">首页</a></li>
+              <li><a href="https://space.bilibili.com/3546666699328210/">我的Bilibili</a></li>
+              <li class="lang-menu-wrapper">
+                <button class="lang-switch" id="langSwitchBtn" aria-label="Switch language" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                  </svg>
+                </button>
+                <div class="lang-dropdown" id="langDropdown">
+                  <a href="#" data-lang="zh-CN" class="active">简体中文</a>
+                  <a href="#" data-lang="zh-HK">繁體中文</a>
+                  <a href="#" data-lang="en">English</a>
+                  <a href="#" data-lang="ja">日本語</a>
+                  <a href="#" data-lang="ko">한국어</a>
+                </div>
+              </li>
+            </ul>
     </div>
   </header>
 
@@ -160,8 +221,7 @@
   </footer>
 
   <script>
-    const nav = document.getElementById('siteNav');
-    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
+const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     const menuButton = document.getElementById('menuToggle');
@@ -183,6 +243,47 @@
         menu.classList.remove('open');
         menuButton.focus();
       }
+    });
+    const langSwitchBtn = document.getElementById('langSwitchBtn');
+    const langDropdown = document.getElementById('langDropdown');
+    langSwitchBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = langDropdown.classList.toggle('open');
+      langSwitchBtn.classList.toggle('active', isOpen);
+      langSwitchBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.addEventListener('click', (e) => {
+      if (!langSwitchBtn.contains(e.target) && !langDropdown.contains(e.target)) {
+        langDropdown.classList.remove('open');
+        langSwitchBtn.classList.remove('active');
+        langSwitchBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    const langLinks = document.querySelectorAll('.lang-dropdown a');
+    langLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const lang = link.getAttribute('data-lang');
+        langLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        langDropdown.classList.remove('open');
+        langSwitchBtn.classList.remove('active');
+        langSwitchBtn.setAttribute('aria-expanded', 'false');
+        const currentPath = window.location.pathname;
+        let newPath = currentPath;
+        newPath = newPath.replace(/^\/(en|ja|ko|zh-HK)\//, '/');
+        if (lang === 'zh-CN') {
+          newPath = newPath.replace(/\/(en|ja|ko|zh-HK)\//g, '/');
+        } else {
+          newPath = '/' + lang + newPath;
+        }
+        if (!newPath.endsWith('/')) {
+          newPath += '/';
+        }
+        if (newPath !== currentPath) {
+          window.location.pathname = newPath;
+        }
+      });
     });
   </script>
 </body>

@@ -110,8 +110,8 @@
 
   .hero {
       display: flex;
-      align-items: center;
-      justify-content: center;
+      align-items: flex-start;
+      justify-content: space-between;
       gap: 64px;
       margin: 50px auto 30px;
       width: 100%;
@@ -119,17 +119,22 @@
     }
     .hero-slider {
       position: relative;
-      flex: 0 0 65%;
-      max-width: 680px;
+      flex: 0 0 75%;
+      max-width: 780px;
       overflow: hidden;
       border-radius: 8px;
       aspect-ratio: 16 / 9;
     }
-    .hero-text { flex: 1 1 auto; min-width: 0; }
+    .hero-text { 
+      flex: 1 1 auto; 
+      min-width: 0; 
+      padding-top: 20px;
+      padding-left: 20px;
+    }
     .hero-text h1 { font-size: 42px; line-height: 1.35; }
     .hero-text h2 { font-size: 32px; color: var(--ink-2); margin-top: 10px; }
     .hero-text p { font-size: 18px; color: var(--ink-3); margin-top: 12px; }
-    .hero-links { margin-top: 24px; font-size: 16px; }
+    .hero-links { margin-top: 24px; font-size: 18px; }
     .hero-links a { margin-right: 28px; }
 
   .hero-slider {

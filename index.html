@@ -109,20 +109,28 @@
   .lang-dropdown a.active { color: var(--red); font-weight: 700; }
 
   .hero {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 32px;
-    margin: 28px auto 12px;
-    width: 100%;
-    text-align: left;
-  }
-  .hero-text { flex: 1 1 auto; min-width: 0; }
-  .hero-text h1 { font-size: 26px; line-height: 1.35; }
-  .hero-text h2 { font-size: 20px; color: var(--ink-2); margin-top: 4px; }
-  .hero-text p { font-size: 14px; color: var(--ink-3); margin-top: 6px; }
-  .hero-links { margin-top: 12px; font-size: 14.5px; }
-  .hero-links a { margin-right: 18px; }
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      margin: 40px auto 20px;
+      width: 100%;
+      text-align: left;
+    }
+    .hero-slider {
+      position: relative;
+      flex: 0 0 58%;
+      max-width: 580px;
+      overflow: hidden;
+      border-radius: 8px;
+      aspect-ratio: 16 / 9;
+    }
+    .hero-text { flex: 1 1 auto; min-width: 0; }
+    .hero-text h1 { font-size: 34px; line-height: 1.35; }
+    .hero-text h2 { font-size: 26px; color: var(--ink-2); margin-top: 8px; }
+    .hero-text p { font-size: 16px; color: var(--ink-3); margin-top: 10px; }
+    .hero-links { margin-top: 18px; font-size: 16px; }
+    .hero-links a { margin-right: 24px; }
 
   .hero-slider {
     position: relative;
@@ -200,11 +208,11 @@
       min-width: 0;
     }
     .lang-dropdown a { padding: 10px 16px; border-top: 1px solid var(--line); }
-    .hero { flex-direction: column; gap: 18px; text-align: center; }
-    .hero-slider { flex: 0 0 100%; max-width: 520px; }
-    .hero-text h1 { font-size: 22px; }
-    .hero-text h2 { font-size: 17px; }
-    .hero-links a { display: inline-block; margin: 4px 10px; }
+    .hero { flex-direction: column; gap: 28px; text-align: center; }
+        .hero-slider { flex: 0 0 100%; max-width: 640px; }
+        .hero-text h1 { font-size: 28px; }
+        .hero-text h2 { font-size: 22px; }
+        .hero-links a { display: inline-block; margin: 6px 12px; }
   }
 
   main { flex: 1; }

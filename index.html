@@ -14,6 +14,7 @@
     font-display: swap;
     src: url('/assets/fonts/NotoSerifSC-VariableFont_wght.woff2') format('woff2');
   }
+
   :root {
     --bg: #ffffff;
     --card: #fdfafb;
@@ -26,6 +27,7 @@
     --red-soft: #ffe6e6;
     --max-w: 1080px;
   }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
@@ -38,6 +40,7 @@
   a { color: var(--red); text-decoration: none; }
   a:hover { color: var(--red-deep); }
   .container { max-width: var(--max-w); margin: 0 auto; padding: 0 28px; }
+
   header.site-nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 50;
     background: rgba(245,238,238,.75);
@@ -66,6 +69,7 @@
     display: none; border: 1px solid var(--line); background: #fff;
     color: var(--ink); border-radius: 6px; padding: 7px 12px; font: inherit; cursor: pointer;
   }
+
   .lang-menu-wrapper { position: relative; list-style: none; }
   .lang-switch {
     font-size: 13px;
@@ -103,7 +107,8 @@
   }
   .lang-dropdown a:hover { background: #f4f4f4; color: var(--ink); }
   .lang-dropdown a.active { color: var(--red); font-weight: 700; }
-.hero {
+
+  .hero {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -112,6 +117,13 @@
     width: 100%;
     text-align: left;
   }
+  .hero-text { flex: 1 1 auto; min-width: 0; }
+  .hero-text h1 { font-size: 26px; line-height: 1.35; }
+  .hero-text h2 { font-size: 20px; color: var(--ink-2); margin-top: 4px; }
+  .hero-text p { font-size: 14px; color: var(--ink-3); margin-top: 6px; }
+  .hero-links { margin-top: 12px; font-size: 14.5px; }
+  .hero-links a { margin-right: 18px; }
+
   .hero-slider {
     position: relative;
     flex: 0 0 46%;
@@ -120,12 +132,6 @@
     border-radius: 8px;
     aspect-ratio: 16 / 9;
   }
-  .hero-text { flex: 1 1 auto; min-width: 0; }
-  .hero-text h1 { font-size: 26px; line-height: 1.35; }
-  .hero-text h2 { font-size: 20px; color: var(--ink-2); margin-top: 4px; }
-  .hero-text p { font-size: 14px; color: var(--ink-3); margin-top: 6px; }
-  .hero-links { margin-top: 12px; font-size: 14.5px; }
-  .hero-links a { margin-right: 18px; }
   .slide-track {
     display: flex;
     width: 100%;
@@ -169,6 +175,7 @@
     cursor: pointer;
   }
   .dot.active { background: #fff; }
+
   @media (max-width: 860px) {
     .menu-toggle { display: inline-flex; align-items: center; }
     .nav-links {
@@ -199,7 +206,9 @@
     .hero-text h2 { font-size: 17px; }
     .hero-links a { display: inline-block; margin: 4px 10px; }
   }
+
   main { flex: 1; }
+
   footer {
     margin-top: auto;
     padding: 18px 0;
@@ -245,31 +254,31 @@
   </header>
 
   <main>
-<div class="container" style="padding-top: 80px;">
-    <div class="hero">
-      <div class="hero-slider">
-        <div class="slide-track">
-          <img src="/assets/images/slide1.jpg" alt="Slide 1">
-          <img src="/assets/images/slide2.jpg" alt="Slide 2">
-          <img src="/assets/images/slide3.jpg" alt="Slide 3">
+    <div class="container" style="padding-top: 80px;">
+      <div class="hero">
+        <div class="hero-slider">
+          <div class="slide-track">
+            <img src="/assets/images/slide1.jpg" alt="Slide 1">
+            <img src="/assets/images/slide2.jpg" alt="Slide 2">
+            <img src="/assets/images/slide3.jpg" alt="Slide 3">
+          </div>
+          <div class="slider-controls">
+            <button class="prev-btn" type="button">❮</button>
+            <div class="dots"></div>
+            <button class="next-btn" type="button">❯</button>
+          </div>
         </div>
-        <div class="slider-controls">
-          <button class="prev-btn" type="button">❮</button>
-          <div class="dots"></div>
-          <button class="next-btn" type="button">❯</button>
-        </div>
-      </div>
-      <div class="hero-text">
-        <h1>你好，这是我的第一个网站</h1>
-        <h2>正在建设中……</h2>
-        <p>由 GitHub Pages 托管</p>
-        <div class="hero-links">
-          <a href="https://space.bilibili.com/3546666699328210/" target="_blank" rel="noopener noreferrer">我的B站</a>
-          <a href="https://ccsrc.dpdns.org" target="_blank" rel="noopener noreferrer">访问CCSRC官网</a>
+        <div class="hero-text">
+          <h1>你好，这是我的第一个网站</h1>
+          <h2>正在建设中……</h2>
+          <p>由 GitHub Pages 托管</p>
+          <div class="hero-links">
+            <a href="https://space.bilibili.com/3546666699328210/" target="_blank" rel="noopener noreferrer">我的B站</a>
+            <a href="https://ccsrc.dpdns.org" target="_blank" rel="noopener noreferrer">访问CCSRC官网</a>
+          </div>
         </div>
       </div>
     </div>
-  </div>
   </main>
 
   <footer>
@@ -284,6 +293,7 @@
     const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+
     const menuButton = document.getElementById('menuToggle');
     const menu = document.getElementById('siteMenu');
     menuButton.addEventListener('click', () => {

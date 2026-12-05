@@ -45,7 +45,7 @@
     position: fixed; top: 0; left: 0; right: 0; z-index: 50;
     background: rgba(245,238,238,.75);
     border-bottom: 1px solid var(--line);
-    transition: box-shadow .25s;
+    transition: box-shadow .25s, background .25s;
   }
   @supports ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
     header.site-nav {
@@ -54,9 +54,9 @@
     }
   }
   header.site-nav.scrolled {
-      background: rgba(245, 238, 238, 0.96);
-      box-shadow: 0 6px 24px rgba(80, 20, 20, 0.08);
-    }
+    background: rgba(245, 238, 238, 0.96);
+    box-shadow: 0 6px 24px rgba(80, 20, 20, 0.08);
+  }
   .nav-inner {
     display: flex; align-items: center; justify-content: space-between;
     height: 52px;
@@ -69,9 +69,13 @@
   .nav-links a { color: var(--ink-2); text-decoration: none; font-size: 14.5px; transition: color .2s; }
   .nav-links a:hover, .nav-links a.active { color: var(--red); }
   .menu-toggle {
-    display: none; border: 1px solid var(--line); background: #fff;
-    color: var(--ink); border-radius: 6px; padding: 7px 12px; font: inherit; cursor: pointer;
+    display: none; align-items: center; justify-content: center;
+    background: transparent; border: 0;
+    color: var(--ink-2); border-radius: 6px; padding: 6px; font: inherit; cursor: pointer;
+    transition: color .2s;
   }
+  .menu-toggle svg { display: block; }
+  .menu-toggle:hover, .menu-toggle[aria-expanded="true"] { color: var(--red); }
 
   .lang-menu-wrapper { position: relative; list-style: none; }
   .lang-switch {
@@ -112,34 +116,34 @@
   .lang-dropdown a.active { color: var(--red); font-weight: 700; }
 
   .hero {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 64px;
-      margin: 50px auto 30px;
-      width: 100%;
-      text-align: left;
-    }
-    .hero-slider {
-      position: relative;
-      flex: 0 0 82%;
-      max-width: 860px;
-      overflow: hidden;
-      border-radius: 8px;
-      aspect-ratio: 16 / 9;
-    }
-    .hero-text { 
-      flex: 1 1 auto; 
-      min-width: 0; 
-      padding-top: 20px;
-      padding-left: 20px;
-    }
-    .hero-text h1 { font-size: 42px; line-height: 1.35; }
-    .hero-text h2 { font-size: 32px; color: var(--ink-2); margin-top: 10px; }
-    .hero-text p { font-size: 18px; color: var(--ink-3); margin-top: 12px; }
-    .hero-links { margin-top: 24px; font-size: 18px; }
-    .hero-links a { margin-right: 28px; }
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 64px;
+    margin: 50px auto 30px;
+    width: 100%;
+    text-align: left;
   }
+  .hero-slider {
+    position: relative;
+    flex: 0 0 58%;
+    max-width: 580px;
+    overflow: hidden;
+    border-radius: 8px;
+    aspect-ratio: 16 / 9;
+  }
+  .hero-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-top: 20px;
+    padding-left: 20px;
+  }
+  .hero-text h1 { font-size: 34px; line-height: 1.35; }
+  .hero-text h2 { font-size: 26px; color: var(--ink-2); margin-top: 8px; }
+  .hero-text p { font-size: 16px; color: var(--ink-3); margin-top: 10px; }
+  .hero-links { margin-top: 18px; font-size: 16px; }
+  .hero-links a { margin-right: 24px; }
+
   .slide-track {
     display: flex;
     width: 100%;
@@ -185,7 +189,12 @@
   .dot.active { background: #fff; }
 
   @media (max-width: 860px) {
-    .menu-toggle { display: inline-flex; align-items: center; }
+    .menu-toggle {
+      display: inline-flex;
+      padding: 6px 8px 6px 6px;
+      margin-right: -4px;
+    }
+    .nav-inner { padding: 0 16px 0 28px; }
     .nav-links {
       display: none; position: absolute;
       top: 52px; left: 0; right: 0;
@@ -196,8 +205,8 @@
     .nav-links.open { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
     .nav-links li { border-top: 1px solid var(--line); }
     .nav-links li:first-child { border-top: 0; }
-    .nav-links a { display: block; padding: 10px 0; }
-    .lang-menu-wrapper { padding: 6px 0; }
+    .nav-links a { display: block; padding: 10px 0; text-align: center; }
+    .lang-menu-wrapper { padding: 6px 0; text-align: center; }
     .lang-switch { margin-top: 4px; }
     .lang-dropdown {
       position: static;
@@ -207,12 +216,16 @@
       margin-top: 8px;
       min-width: 0;
     }
-    .lang-dropdown a { padding: 10px 16px; border-top: 1px solid var(--line); }
+    .lang-dropdown a { padding: 10px 16px; border-top: 1px solid var(--line); text-align: center; }
     .hero { flex-direction: column; gap: 36px; text-align: center; }
-        .hero-slider { flex: 0 0 100%; max-width: 720px; }
-        .hero-text h1 { font-size: 32px; }
-        .hero-text h2 { font-size: 26px; }
-        .hero-links a { display: inline-block; margin: 8px 16px; }
+    .hero-slider { flex: 0 0 100%; max-width: 800px; }
+    .hero-text { padding-top: 0; padding-left: 0; }
+    .hero-text h1 { font-size: 32px; }
+    .hero-text h2 { font-size: 26px; }
+    .hero-links a { display: inline-block; margin: 8px 16px; }
+    .footer { flex-direction: column; }
+    .footer p, .footer .notice { width: 100%; }
+    .footer .notice { margin-bottom: 6px; }
   }
 
   main { flex: 1; }
@@ -237,7 +250,13 @@
         <img src="/assets/images/crzgh.jpeg" alt="Logo">
         <span class="brand-name">crzgh</span>
       </a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-controls="siteMenu" aria-expanded="false">菜单</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-controls="siteMenu" aria-expanded="false" aria-label="打开菜单">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
       <ul class="nav-links" id="siteMenu">
         <li><a class="nav-internal" data-raw="/index.html" href="/index.html">首页</a></li>
         <li><a href="https://space.bilibili.com/3546666699328210/">我的Bilibili</a></li>

@@ -103,6 +103,57 @@
   }
   .lang-dropdown a:hover { background: #f4f4f4; color: var(--ink); }
   .lang-dropdown a.active { color: var(--red); font-weight: 700; }
+  .hero-slider {
+    position: relative;
+    width: 100%;
+    margin: 24px auto 8px;
+    overflow: hidden;
+    border-radius: 8px;
+    aspect-ratio: 16 / 9;
+  }
+  .slide-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+  }
+  .slide-track img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .slider-controls {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 3px 6px;
+    border-radius: 20px;
+    transform: scale(0.85);
+    transform-origin: bottom right;
+  }
+  .prev-btn, .next-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+  }
+  .dots { display: flex; gap: 6px; }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+  }
+  .dot.active { background: #fff; }
   @media (max-width: 860px) {
     .menu-toggle { display: inline-flex; align-items: center; }
     .nav-links {
@@ -175,6 +226,18 @@
 
   <main>
   <div class="container" style="text-align: center; padding-top: 80px;">
+    <div class="hero-slider">
+      <div class="slide-track">
+        <img src="/assets/images/slide1.jpg" alt="Slide 1">
+        <img src="/assets/images/slide2.jpg" alt="Slide 2">
+        <img src="/assets/images/slide3.jpg" alt="Slide 3">
+      </div>
+      <div class="slider-controls">
+        <button class="prev-btn" type="button">❮</button>
+        <div class="dots"></div>
+        <button class="next-btn" type="button">❯</button>
+      </div>
+    </div>
     <h1>你好，这是我的第一个网站</h1>
     <h2>正在建设中……</h2>
     <p>由 GitHub Pages 托管</p>
@@ -249,20 +312,54 @@
       }
     });
     langLinks.forEach((link) => {
-          link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const lang = link.getAttribute('data-lang');
-            let base = window.location.pathname;
-            prefixes.forEach((p) => { base = base.replace(new RegExp('^/' + p + '/'), '/'); });
-            let newPath;
-            if (lang === 'zh-CN') {
-              newPath = (base === '/index.html' || base === '/') ? '/' : base;
-            } else {
-              newPath = base === '/' ? '/' + lang + '/index.html' : '/' + lang + base;
-            }
-            window.location.href = newPath;
-          });
-        });
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const lang = link.getAttribute('data-lang');
+        let base = window.location.pathname;
+        prefixes.forEach((p) => { base = base.replace(new RegExp('^/' + p + '/'), '/'); });
+        let newPath;
+        if (lang === 'zh-CN') {
+          newPath = (base === '/index.html' || base === '/') ? '/' : base;
+        } else {
+          newPath = base === '/' ? '/' + lang + '/index.html' : '/' + lang + base;
+        }
+        window.location.href = newPath;
+      });
+    });
+
+    const track = document.querySelector('.slide-track');
+    const slides = document.querySelectorAll('.slide-track img');
+    const dotsBox = document.querySelector('.dots');
+    const prevBtn = document.querySelector('.prev-btn');
+    const nextBtn = document.querySelector('.next-btn');
+    let slideIndex = 0;
+    let slideTimer;
+    slides.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => { slideIndex = i; renderSlide(); restartSlide(); });
+      dotsBox.appendChild(dot);
+    });
+    const dotEls = document.querySelectorAll('.dot');
+    function renderSlide() {
+      track.style.transform = 'translateX(-' + slideIndex * 100 + '%)';
+      dotEls.forEach((d) => d.classList.remove('active'));
+      dotEls[slideIndex].classList.add('active');
+    }
+    function nextSlide() {
+      slideIndex = (slideIndex + 1) % slides.length;
+      renderSlide();
+    }
+    function prevSlide() {
+      slideIndex = (slideIndex - 1 + slides.length) % slides.length;
+      renderSlide();
+    }
+    function startSlide() { slideTimer = setInterval(nextSlide, 10000); }
+    function restartSlide() { clearInterval(slideTimer); startSlide(); }
+    nextBtn.addEventListener('click', () => { nextSlide(); restartSlide(); });
+    prevBtn.addEventListener('click', () => { prevSlide(); restartSlide(); });
+    startSlide();
   </script>
 </body>
 </html>

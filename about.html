@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>crzgh的个人网站</title>
+  <link rel="icon" href="/assets/images/crzgh.jpeg">
+  <meta name="description" content="这是crzgh的网站，这个网站包括OpenBVE/Hmmsim/MTR及其他方面的内容，欢迎访问">
+  <style>
+  @font-face {
+    font-family: 'Noto Serif SC';
+    font-style: normal;
+    font-weight: 200 900;
+    font-display: swap;
+    src: url('/assets/fonts/NotoSerifSC-VariableFont_wght.woff2') format('woff2');
+  }
+
+  :root {
+    --bg: #ffffff;
+    --card: #fdfafb;
+    --ink: #241b1b;
+    --ink-2: #6b5757;
+    --ink-3: #8c7777;
+    --line: #d8c8c8;
+    --red: #e60000;
+    --red-deep: #b30000;
+    --red-soft: #ffe6e6;
+    --max-w: 1080px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Noto Serif SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.7; -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  a { color: var(--red); text-decoration: none; }
+  a:hover { color: var(--red-deep); }
+  .container { max-width: var(--max-w); margin: 0 auto; padding: 0 28px; }
+
+  header.site-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(245,238,238,.75);
+    border-bottom: 1px solid var(--line);
+    transition: box-shadow .25s, background .25s;
+  }
+  @supports ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
+    header.site-nav {
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+  }
+  header.site-nav.scrolled {
+    background: rgba(245, 238, 238, 0.96);
+    box-shadow: 0 6px 24px rgba(80, 20, 20, 0.08);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 52px;
+    max-width: var(--max-w); margin: 0 auto; padding: 0 28px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .brand img { height: 28px; width: auto; display: block; }
+  .brand-name { font-weight: 700; font-size: 15px; letter-spacing: .3px; }
+  .nav-links { display: flex; gap: 24px; list-style: none; align-items: center; margin: 0; padding: 0; }
+  .nav-links a { color: var(--ink-2); text-decoration: none; font-size: 14.5px; transition: color .2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--red); }
+  .menu-toggle {
+    display: none; align-items: center; justify-content: center;
+    background: transparent; border: 0;
+    color: var(--ink-2); border-radius: 6px; padding: 6px; font: inherit; cursor: pointer;
+    transition: color .2s;
+  }
+  .menu-toggle svg { display: block; }
+  .menu-toggle:hover, .menu-toggle[aria-expanded="true"] { color: var(--red); }
+
+  .lang-menu-wrapper { position: relative; list-style: none; }
+  .lang-switch {
+    font-size: 13px;
+    color: var(--ink-2);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .lang-switch.active { background: #e9e9e9; border-color: var(--ink-3); }
+  .lang-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgba(80,20,20,.12);
+    padding: 6px 0;
+    min-width: 130px;
+    z-index: 100;
+  }
+  .lang-dropdown.open { display: block; }
+  .lang-dropdown a {
+    display: block;
+    padding: 8px 16px;
+    color: var(--ink-2);
+    font-size: 14px;
+    text-align: left;
+  }
+  .lang-dropdown a:hover { background: #f4f4f4; color: var(--ink); }
+  .lang-dropdown a.active { color: var(--red); font-weight: 700; }
+
+  @media (max-width: 860px) {
+    .menu-toggle {
+      display: inline-flex;
+      padding: 6px 8px 6px 6px;
+      margin-right: -4px;
+    }
+    .nav-inner { padding: 0 16px 0 28px; }
+    .nav-links {
+      display: none; position: absolute;
+      top: 52px; left: 0; right: 0;
+      padding: 12px 24px 20px; background: #fff;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 12px 24px rgba(80,20,20,.08);
+    }
+    .nav-links.open { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+    .nav-links li { border-top: 1px solid var(--line); }
+    .nav-links li:first-child { border-top: 0; }
+    .nav-links a { display: block; padding: 10px 0; text-align: center; }
+    .lang-menu-wrapper { padding: 6px 0; text-align: center; }
+    .lang-switch { margin-top: 4px; }
+    .lang-dropdown {
+      position: static;
+      box-shadow: none;
+      border: none;
+      padding: 0;
+      margin-top: 8px;
+      min-width: 0;
+    }
+    .lang-dropdown a { padding: 10px 16px; border-top: 1px solid var(--line); text-align: center; }
+    .footer { flex-direction: column; }
+    .footer p, .footer .notice { width: 100%; }
+    .footer .notice { margin-bottom: 6px; }
+  }
+
+  main { flex: 1; }
+
+  footer {
+    margin-top: auto;
+    padding: 18px 0;
+    background: #fafafa;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  footer .footer { display: flex; align-items: center; }
+  footer .footer p { margin: 0; width: 50%; text-align: center; }
+  footer .footer .notice { width: 50%; font-size: 12px; text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <img src="/assets/images/crzgh.jpeg" alt="Logo">
+        <span class="brand-name">crzgh</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-controls="siteMenu" aria-expanded="false" aria-label="打开菜单">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <ul class="nav-links" id="siteMenu">
+        <li><a class="nav-internal" data-raw="/index.html" href="/index.html">首页</a></li>
+        <li><a class="nav-internal" data-raw="/works.html" href="/works.html">作品</a></li>
+        <li><a href="https://space.bilibili.com/3546666699328210/">我的Bilibili</a></li>
+        <li><a class="nav-internal" data-raw="/about.html" href="/about.html">关于</a></li>
+        <li class="lang-menu-wrapper">
+          <button class="lang-switch" id="langSwitchBtn" type="button" aria-label="Switch language" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" id="langDropdown">
+            <a href="#" data-lang="zh-CN">简体中文</a>
+            <a href="#" data-lang="zh-HK">繁體中文</a>
+            <a href="#" data-lang="en">English</a>
+            <a href="#" data-lang="ja">日本語</a>
+            <a href="#" data-lang="ko">한국어</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="container" style="padding-top: 80px;">
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer">
+      <p>&copy; crzgh 2026-Present</p>
+      <span class="notice">本网站内内容版权属于其原作者，除原作者声明外未经许可不得转载</span>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('siteNav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const menuButton = document.getElementById('menuToggle');
+    const menu = document.getElementById('siteMenu');
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      menu.classList.toggle('open', !isOpen);
+    });
+    menu.addEventListener('click', (event) => {
+      if (event.target.closest('a') && !event.target.closest('.lang-dropdown')) {
+        menuButton.setAttribute('aria-expanded', 'false');
+        menu.classList.remove('open');
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        menuButton.setAttribute('aria-expanded', 'false');
+        menu.classList.remove('open');
+        langSwitchBtn.setAttribute('aria-expanded', 'false');
+        langDropdown.classList.remove('open');
+        langSwitchBtn.classList.remove('active');
+        menuButton.focus();
+      }
+    });
+
+    const prefixes = ['en', 'ja', 'ko', 'zh-HK'];
+    const langSwitchBtn = document.getElementById('langSwitchBtn');
+    const langDropdown = document.getElementById('langDropdown');
+    const langLinks = document.querySelectorAll('.lang-dropdown a');
+    const curPath = window.location.pathname;
+    let curLang = 'zh-CN';
+    prefixes.forEach((p) => { if (curPath.indexOf('/' + p + '/') === 0) curLang = p; });
+    if (curLang !== 'zh-CN') {
+      document.querySelectorAll('.nav-internal').forEach((a) => {
+        const raw = a.getAttribute('data-raw');
+        if (raw && raw.indexOf('/') === 0) a.setAttribute('href', '/' + curLang + raw);
+      });
+    }
+    langLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('data-lang') === curLang));
+
+    langSwitchBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = langDropdown.classList.toggle('open');
+      langSwitchBtn.classList.toggle('active', isOpen);
+      langSwitchBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.addEventListener('click', (e) => {
+      if (!langSwitchBtn.contains(e.target) && !langDropdown.contains(e.target)) {
+        langDropdown.classList.remove('open');
+        langSwitchBtn.classList.remove('active');
+        langSwitchBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    langLinks.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const lang = link.getAttribute('data-lang');
+        let base = window.location.pathname;
+        prefixes.forEach((p) => { base = base.replace(new RegExp('^/' + p + '/'), '/'); });
+        let newPath;
+        if (lang === 'zh-CN') {
+          newPath = (base === '/index.html' || base === '/') ? '/' : base;
+        } else {
+          newPath = base === '/' ? '/' + lang + '/index.html' : '/' + lang + base;
+        }
+        window.location.href = newPath;
+      });
+    });
+  </script>
+</body>
+</html>
